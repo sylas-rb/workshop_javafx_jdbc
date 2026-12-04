@@ -10,6 +10,7 @@ import javafx.scene.control.*;
 import javafx.fxml.Initializable;
 import javafx.scene.layout.VBox;
 import model.entities.Services.DepartmentService;
+import model.entities.Services.SellerService;
 
 import java.io.IOException;
 import java.net.URL;
@@ -28,7 +29,10 @@ public class ViewController implements Initializable {
 
     @FXML
     public void onMenuItemSellerAction(){
-        System.out.println("Seller");
+        loadView("/gui/SellerList.fxml", (SellerListController controller) -> {
+            controller.setSellerService(new SellerService());
+            controller.updateTableView();
+        });
     }
 
     @FXML
