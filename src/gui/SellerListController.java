@@ -19,6 +19,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.entities.Seller;
+import model.entities.Services.DepartmentService;
 import model.entities.Services.SellerService;
 
 import java.io.IOException;
@@ -107,7 +108,8 @@ public class SellerListController implements Initializable, DataChangeListener {
 
             SellerFormController controller = loader.getController();
             controller.setSeller(obj);
-            controller.setSellerService(service);
+            controller.setServices(new SellerService(), new DepartmentService());
+            controller.loadAssociatedObjects();
             controller.subscribeDataChangeListener(this);
             controller.updateFormData();
 
@@ -175,6 +177,7 @@ public class SellerListController implements Initializable, DataChangeListener {
                 service.remove(obj);
                 updateTableView();
             } catch (DbIntegrityException e) {
+                e.printStackTrace();
                 Alerts.showAlert("Error removing object", null, e.getMessage(), Alert.AlertType.ERROR);
             }
         }
